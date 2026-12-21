@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "opportunity_hub",
+      "front_man": "OpportunityScout",
+      "aliases": [
+        "opportunity_hub",
+        "OpportunityScout"
+      ],
+      "url": "opportunity_hub"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

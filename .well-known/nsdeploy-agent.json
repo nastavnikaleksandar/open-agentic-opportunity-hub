@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "opportunity_hub",
+  "front_man": "OpportunityScout",
+  "available": false,
+  "reason": "Static site bundle; no public MCP facade is configured."
+}

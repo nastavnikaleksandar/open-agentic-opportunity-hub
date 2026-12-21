@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Opportunity Hub — verified work, safe submissions</title>
+<meta name="description" content="Discover free-entry bounties and hackathons. Verify official requirements before committing.">
+<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./assistant.css">
+<script type="module" src="./script.js"></script><script type="module" src="./site.js"></script>
+</head>
+<body>
+<header class="hero"><nav><a class="brand" href="./">Open Opportunity Hub</a><span class="nav-note">Open Agentic Web · public data · local-first</span></nav>
+<div class="hero-copy"><p class="eyebrow">THE OPEN OPPORTUNITY NETWORK</p><h1>Find work. Verify the rules. Know your next step.</h1><p class="lead">A public agent network for bounties and hackathons. We separate verified open opportunities from unverified discoveries, so an attractive prize never gets mistaken for a real, eligible task.</p><div class="trust-row"><span>✓ Free-entry filter</span><span>✓ Official-source checks</span><span>✓ No private keys</span><span>✓ No automatic submissions</span></div></div></header>
+<main>
+<section class="metrics" aria-label="Market snapshot"><article><strong id="metric-verified">—</strong><span>Verified & open</span></article><article><strong id="metric-unverified">—</strong><span>Unverified discoveries</span></article><article><strong id="metric-total">—</strong><span>Tracked opportunities</span></article></section>
+<div class="local-preview-notice" role="status">LOCAL PREVIEW ONLY — not publicly deployed. No Devpost registration, application or submission has been made.</div>
+<section class="market"><div class="section-heading"><div><p class="eyebrow">LIVE SNAPSHOT</p><h2>Opportunity radar</h2><p class="muted">Snapshot generated <span id="snapshot-time">loading…</span></p></div><a class="text-link" href="./data/opportunities.json">View public data ↗</a></div>
+<div class="filters"><label class="search-label">Search opportunities<input id="search" type="search" placeholder="e.g. agentic web, Python, hackathon"></label><label>Verification<select id="verification-filter"><option value="all">All listings</option><option value="verified">Verified</option><option value="unverified">Unverified</option></select></label><label class="check-label"><input id="open-only" type="checkbox"> Open only</label></div>
+<p id="result-count" class="muted"></p><div id="opportunity-list" class="opportunity-grid" aria-live="polite">Loading public opportunity snapshot…</div>
+</section>
+<section id="eligibility-panel" class="eligibility-panel" hidden><div class="section-heading"><h2>Eligibility check</h2><button id="close-eligibility" type="button">Close</button></div><pre id="eligibility-output"></pre></section>
+<section class="safety"><p class="eyebrow">BUILT FOR TRUST</p><h2>Discovery is not permission to spend.</h2><p>Every listing carries a verification label. Unknown entry fees block automatic eligibility. Wallet checks use public addresses only. This hub cannot sign transactions, claim prizes, pay fees, apply, upload or submit.</p></section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the Opportunity Agent</h2>
+  <p>Find verified work, compare opportunities and prepare a safe submission plan.</p>
+  <p class="assistant-note">The assistant reads public listings and prepares drafts only. It cannot apply, submit, sign, transfer or store wallet details. For local AI, run Ollama on your computer; visitors may configure their own OpenAI-compatible provider.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… You can still browse opportunities without it.</p>
+  <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+</section>
+
+</main><footer><span>Open Opportunity Hub · open-source prototype</span><span>Public data only · no keys stored · no submissions performed</span></footer>
+<script>document.getElementById('close-eligibility')?.addEventListener('click',()=>document.getElementById('eligibility-panel').hidden=true);</script>
+</body></html>

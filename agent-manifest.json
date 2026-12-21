@@ -1,0 +1,87 @@
+{
+  "brand": "Open Opportunity Hub Assistant",
+  "networks": [
+    {
+      "name": "opportunity_hub",
+      "front_man": "OpportunityScout",
+      "hocon": "./opportunity_hub.network.json",
+      "description": "Find free-entry opportunities, check their verification and eligibility, and prepare safe submission plans.",
+      "tags": [
+        "open-agentic-web",
+        "opportunities",
+        "bounties",
+        "hackathons"
+      ],
+      "sample_queries": [
+        "Find verified free-to-enter opportunities that are open now.",
+        "Show unverified bounty discoveries and explain what must be checked.",
+        "Evaluate the Open Agentic Web Challenge for eligibility.",
+        "Prepare a submission checklist without applying or submitting.",
+        "Check the SOL and USDC balance for this public Solana address.",
+        "Search Deadline Desk for additional free-entry contests and plan backwards from their deadlines."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "mock": false,
+    "byok_router": "http://127.0.0.1:11434/v1"
+  },
+  "allowed_peers": [
+    "https://deadline-desk-agent.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only the Deadline Desk public contest network is allowed as an outbound peer. The peer is called only after its consent card; this hub sends public filters only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "opportunity_hub",
+    "front_man": "OpportunityScout",
+    "available": false,
+    "reason": "Static site bundle; no public MCP facade is configured."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "opportunity_hub",
+        "front_man": "OpportunityScout",
+        "aliases": [
+          "opportunity_hub",
+          "OpportunityScout"
+        ],
+        "url": "opportunity_hub"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_opportunities",
+      "get_opportunity",
+      "evaluate_opportunity",
+      "prepare_submission",
+      "wallet_balance",
+      "get_sources"
+    ]
+  }
+}
