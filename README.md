@@ -39,7 +39,7 @@ The browser runtime and agentify-website templates are adapted from the Apache-2
 Official challenge: https://cognizant-agenticweb.devpost.com/
 Official rules: https://cognizant-agenticweb.devpost.com/rules
 
-This local prototype is being prepared for the Open Agentic Web Challenge. It has not been registered, publicly hosted, pushed to GitHub, or submitted. The owner has provided standing authorization to accept relevant competition rules and legal terms for eligible project work. Registration and submission have not yet occurred; entrant eligibility and the required owner-recorded demo remain to be completed. The entrant must record the required short demo in their own voice.
+This project is publicly deployed at https://nastavnikaleksandar.github.io/open-agentic-opportunity-hub/ and its source is published at https://github.com/nastavnikaleksandar/open-agentic-opportunity-hub. It is being prepared for the Open Agentic Web Challenge. The project has not yet been registered or submitted on Devpost. Before submission, the entrant must complete the Devpost registration and provide the required public YouTube demo (under two minutes) recorded and narrated personally in their own voice; AI-generated narration is not permitted.
 
 ## Local Wallet Signer boundary
 
